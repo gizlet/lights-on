@@ -81,14 +81,6 @@ impl Gauge {
     pub fn max_breaker(self) -> u32 {
         BREAKERS.iter().copied().filter(|&b| b <= self.iz()).max().unwrap_or(BREAKERS[0])
     }
-
-    pub const fn label(self) -> &'static str {
-        match self {
-            Gauge::Mm1_5 => "1.5",
-            Gauge::Mm2_5 => "2.5",
-            Gauge::Mm4 => "4",
-        }
-    }
 }
 
 /// How a home is drawn.

@@ -9,7 +9,7 @@
 //! - `LIGHTS_ON_MUTE=1`: no sound. `LIGHTS_ON_PROFILE=1`: every 3 s print the frame time,
 //!   the worst frame and the most vertices a frame drew.
 //! - `LIGHTS_ON_CAPTURE=FILE.png` with `LIGHTS_ON_SCENE` (`title`, `nights`, `tip`, `night`,
-//!   `trip`, `hot`, `smoke`, `pause`, `result`, `fail`, and the Store's `icon` and `cover`) and
+//!   `wait`, `trip`, `hot`, `smoke`, `pause`, `result`, `fail`, and the Store's `icon` and `cover`) and
 //!   `LIGHTS_ON_NIGHT` (1–3): render one frame to a PNG and exit. `scripts/shots.sh` makes the Store art.
 
 mod app;
@@ -320,6 +320,21 @@ fn setup_capture(app: &mut App, c: &input::Controls) -> u32 {
             if scene == "pause" {
                 app.paused = Some(0);
             }
+        }
+        "wait" => {
+            // Everyone at the door wired: the half hour waits for START.
+            app.start_night(n);
+            app.tip = false;
+            for _ in 0..10 {
+                let Some(s) = &app.state else { break };
+                if s.waiting().is_none() {
+                    break;
+                }
+                for a in policy::next(s, policy::Policy::Lookahead) {
+                    app.act(a);
+                }
+            }
+            step(app, 2.0);
         }
         "trip" => {
             app.start_night(1);

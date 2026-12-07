@@ -16,7 +16,7 @@ Open the cartridge in the [Gizlet Store](https://gizlet.io/github.com/gizlet/lig
 
 | Button | Does | Default keys |
 | --- | --- | --- |
-| D-pad ← → | Choose a line; move in menus | Arrows, W A S D |
+| D-pad ↑ ↓ (or ← →) | Choose a street; move in menus | Arrows, W A S D |
 | A | Wire the newcomer to the chosen line; confirm | Space, Enter, K |
 | B | Turn the newcomer away (goodwill −2); back | Backspace, J |
 | X | Swap the chosen line's breaker: 16, 20, 25, 32 A (third night) | I |

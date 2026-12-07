@@ -329,11 +329,11 @@ impl App {
             return;
         }
         let n = self.state.as_ref().unwrap().lines.len();
-        if c.nav(Button::Left) {
+        if c.nav(Button::Left) || c.nav(Button::Up) {
             self.sel = (self.sel + n - 1) % n;
             self.sfx(Sfx::Click);
         }
-        if c.nav(Button::Right) {
+        if c.nav(Button::Right) || c.nav(Button::Down) {
             self.sel = (self.sel + 1) % n;
             self.sfx(Sfx::Click);
         }

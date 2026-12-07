@@ -51,8 +51,8 @@ entry = "index.html"
 
 [[controls]]
 button = "dpad"
-action = "Choose a line or a menu entry"
-actions = { zh-CN = "选线路或菜单" }
+action = "Choose a street or a menu entry"
+actions = { zh-CN = "选街道或菜单" }
 
 [[controls]]
 button = "a"

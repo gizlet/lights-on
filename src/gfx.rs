@@ -485,6 +485,36 @@ pub fn circle(x: f32, y: f32, r: f32, c: Color) {
     unsafe { ffi::DrawCircleV(v(x, y), r, c) }
 }
 
+/// A band from radius `r0` to `r1` between `a0` and `a1` degrees, clockwise on screen from +x,
+/// in quads of at most 9 degrees from the ShapeAtlas's white point.
+pub fn arc(x: f32, y: f32, r0: f32, r1: f32, a0: f32, a1: f32, c: Color) {
+    if r1 <= r0 || a1 <= a0 || c.a == 0 {
+        return;
+    }
+    let Some(atlas) = shape_atlas() else { return };
+    let segs = (((a1 - a0) / 9.0).ceil() as usize).max(1);
+    let step = (a1 - a0).to_radians() / segs as f32;
+    let start = a0.to_radians();
+    unsafe {
+        ffi::rlSetTexture(atlas.id);
+        ffi::rlBegin(ffi::RL_QUADS as i32);
+        ffi::rlColor4ub(c.r, c.g, c.b, c.a);
+        let (mut s0, mut c0) = start.sin_cos();
+        for i in 1..=segs {
+            let (s1, c1) = (start + step * i as f32).sin_cos();
+            emit_solid_quad(
+                (x + c0 * r1, y + s0 * r1),
+                (x + c0 * r0, y + s0 * r0),
+                (x + c1 * r0, y + s1 * r0),
+                (x + c1 * r1, y + s1 * r1),
+            );
+            s0 = s1;
+            c0 = c1;
+        }
+        ffi::rlEnd();
+    }
+}
+
 pub fn line(x1: f32, y1: f32, x2: f32, y2: f32, thick: f32, c: Color) {
     if thick <= 0.0 || c.a == 0 {
         return;

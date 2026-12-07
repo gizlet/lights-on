@@ -8,7 +8,7 @@ Everything here is original: the street, the residents, the nights and the look.
 
 1. Twelve half hours, 18:00–24:00. At the start of some half hours a newcomer comes to the door.
 2. The newcomer's card lists their appliances (amps on the first night, watts after), when each is on, and when the next newcomer comes.
-3. **←/→** chooses a line. The chosen line's chart shows the rest of its night with the newcomer added in yellow; red bars would trip it, orange ones would overheat its wire. The card says the peak and whether it holds.
+3. **↑/↓** (or ←/→) chooses a street. The newcomer hovers over it as the house it would become, saying when the street would trip or cook, or that it holds and its peak; the street's dial shows the current now (white needle) and tonight's peak with the newcomer (ghost needle), against green up to what it can carry, orange where only the wire would suffer, and red past the breaker.
 4. **A** wires the newcomer to the chosen line, for the rest of the night. **B** turns them away (goodwill −2).
 5. **START** plays the half hour. A line drawing more than its breaker trips: its street is dark for that half hour and each home on it costs 1 goodwill. The electrician resets it for the next half hour.
 6. A line drawing more than its wire carries while its breaker holds overheats; two half hours in a row and it smokes, which ends the night.
@@ -64,6 +64,7 @@ Currents are integer milliamps, rounded from P / 220 V, and shown with one decim
 
 ## Look and feel
 
+- The street is the whole stage: one row per line, each with its pole, its sign, a big dial and its homes; the newcomer waits on the right as one order note with a portrait and pictures of their appliances. Nothing else is on screen but the night's track, the goodwill and the clock.
 - A night street in navy and gold. The homes' windows are their eyes: lit, they blink and glance around; when their line trips they go dark, frown and shout ("My show!", "Who did that?!"). A breaker trip is a "POP" star burst with a shake, a hot wire glows and smokes.
 - The title has a nervous light-bulb mascot ("Don't let me go out!"); the result is a rubber stamp (ALL LIT, MADE IT, FIRED, SMOKE!) with stars and, for three stars, confetti.
 - Sounds are synthesized at start-up (`src/sound.rs`): click, clunk, deny, tick, snap, sizzle and a chime.

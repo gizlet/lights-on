@@ -164,14 +164,61 @@ pub fn night_tip(n: u8) -> &'static str {
     }
 }
 
+pub fn night_short(n: u8) -> &'static str {
+    match n {
+        1 => tr("第一晚", "Night 1"),
+        2 => tr("第二晚", "Night 2"),
+        _ => tr("第三晚", "Night 3"),
+    }
+}
+pub fn knock() -> &'static str {
+    tr("咚咚咚！", "Knock knock!")
+}
+pub fn verdict_trip(clock: &str, amps: &str) -> String {
+    if english() {
+        format!("Trips at {clock}! {amps}A")
+    } else {
+        format!("{clock} 跳闸！{amps}A")
+    }
+}
+pub fn verdict_hot(clock: &str, amps: &str) -> String {
+    if english() {
+        format!("Wire cooks at {clock}! {amps}A")
+    } else {
+        format!("{clock} 电线发烫！{amps}A")
+    }
+}
+pub fn verdict_ok(amps: &str) -> String {
+    if english() {
+        format!("Holds! Peak {amps}A")
+    } else {
+        format!("扛得住！最高 {amps}A")
+    }
+}
+pub fn heater_at(clock: &str) -> String {
+    if english() {
+        format!("Heater at {clock}!")
+    } else {
+        format!("{clock} 电暖器！")
+    }
+}
+pub fn wire_it() -> &'static str {
+    tr("接上", "wire")
+}
+pub fn decline_word() -> &'static str {
+    tr("婉拒", "decline")
+}
+pub fn pick_street() -> &'static str {
+    tr("选街", "street")
+}
+pub fn swap_breaker() -> &'static str {
+    tr("换空开", "breaker")
+}
+pub fn show_tip() -> &'static str {
+    tr("提示", "tip")
+}
 pub fn goodwill() -> &'static str {
     tr("口碑", "Goodwill")
-}
-pub fn newcomer() -> &'static str {
-    tr("新住户", "Newcomer")
-}
-pub fn which_line() -> &'static str {
-    tr("接到哪条线？", "Which line?")
 }
 pub fn next_up() -> &'static str {
     tr("下一位", "Next")
@@ -189,30 +236,8 @@ pub fn opens_label(clock: &str) -> String {
         format!("{clock} 通电")
     }
 }
-pub fn peak_at() -> &'static str {
-    tr("接上后最高", "Peak")
-}
-pub fn too_much() -> &'static str {
-    tr("会跳闸！", "Will trip!")
-}
-pub fn fits() -> &'static str {
-    tr("扛得住", "Holds")
-}
-pub fn too_hot() -> &'static str {
-    tr("电线会烫！", "Wire overheats!")
-}
 pub fn volts_hint() -> &'static str {
     tr("220 V 时 1100 W = 5 A", "At 220 V, 1100 W = 5 A")
-}
-
-pub fn hint_bar(breakers: bool) -> [(&'static str, &'static str); 5] {
-    [
-        ("←→", tr("选线路", "line")),
-        ("A", tr("接上", "wire")),
-        ("B", tr("婉拒", "decline")),
-        (if breakers { "X" } else { "Y" }, if breakers { tr("换空开", "breaker") } else { tr("提示", "tip") }),
-        ("START", tr("下半小时", "run")),
-    ]
 }
 
 pub fn refused_closed() -> &'static str {
@@ -387,13 +412,6 @@ pub fn declined_label() -> &'static str {
 pub fn bulb_says() -> &'static str {
     tr("别让我灭！", "Don't let me go out!")
 }
-pub fn wire_label(gauge: &str, iz: &str) -> String {
-    if english() {
-        format!("{gauge}mm², max {iz}A")
-    } else {
-        format!("{gauge}mm² 线，最多 {iz}A")
-    }
-}
 pub fn wire_short(iz: &str) -> String {
     if english() {
         format!("wire {iz}A")
@@ -408,13 +426,6 @@ pub fn from_time(clock: &str) -> String {
         format!("{clock} 起")
     }
 }
-pub fn surprise_note(clock: &str, line: &str) -> String {
-    if english() {
-        format!("{clock} {line}: a heater plugs in")
-    } else {
-        format!("{clock} {line}：有人插电暖器")
-    }
-}
 pub fn choose() -> &'static str {
     tr("选择", "choose")
 }
@@ -426,6 +437,9 @@ pub fn lang_switch() -> &'static str {
 }
 pub fn pause_label() -> &'static str {
     tr("暂停", "pause")
+}
+pub fn smoke_short() -> &'static str {
+    tr("冒烟", "SMOKE")
 }
 pub fn tripped_short() -> &'static str {
     tr("跳闸", "TRIP")
