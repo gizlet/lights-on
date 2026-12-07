@@ -1,5 +1,5 @@
 id = "io.gizlet.lights-on"
-version = "0.1.0"
+version = "0.1.1"
 name = "Keep the Lights On"
 kind = "app"
 category = "game"
