@@ -1,0 +1,7 @@
+/target
+/dist
+/save
+/web/node_modules
+/web/test-results
+.DS_Store
+*.swp

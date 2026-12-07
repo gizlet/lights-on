@@ -1,0 +1,85 @@
+id = "io.gizlet.lights-on"
+version = "0.1.0"
+name = "Keep the Lights On"
+kind = "app"
+category = "game"
+subcategories = ["puzzle", "simulation"]
+description = "Be the night electrician on an old street: wire every newcomer to a line so no breaker trips before midnight, by the real rules of 220 V circuits."
+color = "#27306A"
+license = "MIT"
+runtime = 1
+icon = "store/icon.png"
+web_play = true
+cover = "store/cover.png"
+screenshots = ["store/night.png", "store/trip.png", "store/smoke.png", "store/result.png", "store/title.png"]
+
+[about]
+en = "store/about.en.md"
+zh-CN = "store/about.zh-CN.md"
+
+[names]
+zh-CN = "别停电"
+
+[descriptions]
+zh-CN = "当老街的夜班电工：给每户新住户选一条线路接电，按 220 V 电路的真实规律，撑到午夜别跳闸。"
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+entry = "bin/lights-on"
+
+[[packages]]
+target = "aarch64-apple-darwin"
+tier = "full"
+entry = "bin/lights-on"
+
+[[packages]]
+target = "x86_64-apple-darwin"
+tier = "full"
+entry = "bin/lights-on"
+
+[[packages]]
+target = "x86_64-pc-windows-msvc"
+tier = "full"
+entry = "bin/lights-on.exe"
+
+# The web version, which the gizlet.io player runs (Play online).
+[[packages]]
+target = "wasm32-unknown-emscripten"
+tier = "full"
+entry = "index.html"
+
+[[controls]]
+button = "dpad"
+action = "Choose a line or a menu entry"
+actions = { zh-CN = "选线路或菜单" }
+
+[[controls]]
+button = "a"
+action = "Wire the newcomer to the chosen line; confirm"
+actions = { zh-CN = "把新住户接到选中的线路；确定" }
+
+[[controls]]
+button = "b"
+action = "Turn the newcomer away; go back"
+actions = { zh-CN = "婉拒新住户；返回" }
+
+[[controls]]
+button = "x"
+action = "Swap the chosen line's breaker (third night)"
+actions = { zh-CN = "换选中线路的空开（第三晚）" }
+
+[[controls]]
+button = "y"
+action = "Show the night's tip"
+actions = { zh-CN = "看本晚提示" }
+
+[[controls]]
+button = "start"
+action = "Play the next half hour"
+actions = { zh-CN = "拨到下一个半小时" }
+
+[[controls]]
+button = "select"
+action = "Pause: restart, language, title"
+actions = { zh-CN = "暂停：重来、语言、回标题" }
