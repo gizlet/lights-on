@@ -117,6 +117,15 @@ fn main() {
     let mut batch = unsafe {
         ffi::SetTraceLogLevel(if KMS { ffi::TraceLogLevel::LOG_INFO } else { ffi::TraceLogLevel::LOG_ERROR } as i32);
         ffi::SetConfigFlags(flags);
+        // A capture never becomes the front app on a Mac: no Dock icon, no menu bar, no focus taken
+        // from whatever the person is doing (GLFW_COCOA_MENUBAR, kb raylib-perf 08).
+        #[cfg(all(target_os = "macos", not(feature = "gizlet-os")))]
+        if capture.is_some() {
+            unsafe extern "C" {
+                fn glfwInitHint(hint: i32, value: i32);
+            }
+            glfwInitHint(0x0005_1002, 0);
+        }
         #[cfg(not(target_os = "emscripten"))]
         let (w, h) = if KMS { (0, 0) } else { asked.unwrap_or((640, 480)) };
         #[cfg(target_os = "emscripten")]
